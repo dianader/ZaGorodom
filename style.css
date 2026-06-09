@@ -1,0 +1,1673 @@
+
+/* 1. БАЗОВЫЕ НАСТРОЙКИ И ПЕРЕМЕННЫЕ */
+:root {
+    --green: #4CAF50;        /* Основной цвет */
+    --green-dark: #388E3C;   /* Цвет при наведении */
+    --orange: #FF5722;       /* Акцентный цвет для динамики */
+    --text: #333;
+    --light-bg: #f5f5f5;
+    --white: #fff;
+    --radius: 10px;          /* Скругление углов */
+ 
+    /* КНОПКА "ИНФОРМАЦИЯ О САЙТЕ" (ГЛАВНАЯ СТРАНИЦА) */
+    --hero-btn-bg:   #388E3C;      /* Фон кнопки */
+    --hero-btn-color: #ffffff;        /* Цвет текста */
+    --hero-btn-bg-hover: #3E5228;     /* Фон при наведении */
+    --hero-btn-color-hover: #ffffff;  /* Цвет текста при наведении */
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;  
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--light-bg);
+}
+
+/* 2. ШАПКА И НАВИГАЦИЯ */
+header {
+    background: rgba(255, 255, 255, 0.85);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    color: var(--green);
+    font-size: 26px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav a {
+    color: var(--black);
+    text-decoration: none;
+    margin: 0 15px;
+    transition: color 0.3s;
+}
+
+nav a:hover { color: var(--green); }
+
+.btn-register {
+    background: var(--green);
+    color: var(--black);
+    padding: 8px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn-register:hover { background: var(--green-dark); }
+
+/* Отступ для основного контента, чтобы шапка не перекрывала текст */
+main { padding-top: 70px; }
+
+/*  Главная страница */
+.hero {
+    min-height: 90vh;
+    background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('img/Снимок.PNG') center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+
+.hero-text-box {
+    background: rgba(255, 255, 255, 0.15); /* Полупрозрачность как у блоков */
+    backdrop-filter: blur(5px);           /* Эффект размытия как у блоков */
+    -webkit-backdrop-filter: blur(5px);   
+    border-radius: 10px;                  /* Скругление как у блоков */
+    padding: 30px 50px;                   /* Отступы внутри */
+    margin: 0 auto 30px;                  /* Центрирование и отступ до кнопки */
+    max-width: 800px;                     /* Ограничение ширины */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* Легкая тень */
+}
+
+/* Стили текста внутри плашки */
+.hero-text-box h1 {
+    color: #388E3C;
+    font-size: 2.2rem;           
+    margin-bottom: 15px;
+    font-weight: 800;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+    white-space: nowrap;         /* ← ЗАПРЕЩАЕТ ПЕРЕНОС НА НОВУЮ СТРОКУ */
+}
+
+/* Если нужно ещё компактнее,*/
+.hero-text-box {
+    padding: 25px 40px;         
+}
+.hero-text-box p {
+    color: #000000; /* Черный подзаголовок */
+    font-size: 1.2rem;
+    margin: 0;
+    font-weight: 500;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+/* Кнопка  */
+.btn-primary {
+    background:#388E3C;
+    color: var(--white);
+    padding: 10px 25px;
+    border: none;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.3s;
+    margin-bottom: 40px; /* Отступ до карточек */
+}
+
+.btn-primary:hover { 
+    background: #63be68;
+    transform: translateY(-3px);
+}
+
+/* Карточки внизу */
+.features {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.feature {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 20px;
+    border-radius: 10px;
+    backdrop-filter: blur(5px);
+    min-width: 140px;
+    color: #000000;
+}
+
+/* 4. ЗАГОЛОВКИ ВНУТРЕННИХ СТРАНИЦ */
+.page-header {
+    background: var(--green);
+    color: var(--white);
+    padding: 120px 20px 60px;
+    text-align: center;
+}
+
+/* 5. СЕТКА ДОМОВ (О САЙТЕ) */
+.houses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    padding: 50px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.house-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.house-card:hover { transform: translateY(-5px); }
+
+.house-image {
+    height: 200px;
+    background: #ddd center/cover;
+}
+
+.house-info { padding: 20px; }
+.house-info h3 { margin-bottom: 10px; }
+.house-info p { color: #666; margin-bottom: 12px; }
+.price { color: var(--green); font-weight: bold; font-size: 1.1rem; }
+
+/*  ДИНАМИКА: Смена цвета кнопки при наведении  */
+.btn-book {
+    width: 100%;
+    padding: 10px;
+    background: var(--green);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-book:hover {
+    background: var(--orange); /* Меняет цвет */
+    transform: scale(1.03);   /* Лёгкое увеличение */
+}
+
+/* 6. ФОРМЫ (РЕГИСТРАЦИЯ И КОНТАКТЫ) */
+.register-container, .contact-form-section {
+    max-width: 500px;
+    margin: 40px auto;
+    background: var(--white);
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; margin-bottom: 8px; font-weight: 500; }
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.error { color: red; font-size: 0.85rem; display: block; margin-top: 5px; }
+.required { color: red; }
+
+/* Кнопка отправки формы (Регистрация, Вход, Контакты) */
+.btn-submit,
+.contact-form-section button,
+.contact-form button[type="submit"] {
+    width: 100%;
+    margin-top: 10px;
+    background: var(--green); /* Зелёный фон как в шапке */
+    color: var(--white);      /* Белый текст */
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Цвет при наведении */
+.btn-submit:hover,
+.contact-form-section button:hover,
+.contact-form button[type="submit"]:hover {
+    background: var(--green-dark);
+    transform: translateY(-2px);
+}
+
+/* 7. ОТЗЫВЫ И КОНТАКТЫ */
+.reviews-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.review {
+    background: var(--white);
+    padding: 25px;
+    padding-bottom: 45px; /* Отступ снизу, чтобы текст не перекрывал звёзды */
+    margin-bottom: 20px;
+    border-radius: var(--radius);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    position: relative; /* Обязательно: создаёт "рамку" для абсолютного позиционирования звёзд */
+}
+
+.review-header { display: flex; justify-content: space-between; margin-bottom: 10px; }
+
+.rating { 
+    color: #FFC107; 
+    position: absolute; /* Вырываем звёзды из обычного потока текста */
+    bottom: 15px;       /* Прижимаем к низу карточки */
+    right: 20px;        /* Прижимаем к правому краю */
+    font-size: 22px;    /* Размер звёзд */
+    letter-spacing: 3px; /* Расстояние между звёздами для аккуратности */
+}
+
+.contacts-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 50px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.contact-block {
+    background: var(--white);
+    padding: 25px;
+    border-radius: var(--radius);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.contact-block {
+    background: var(--white);
+    padding: 25px;
+    border-radius: var(--radius);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+/* 8. ПОДВАЛ */
+
+.site-footer {
+    background: #fff;            /* Белый фон как на фото */
+    color: #333;                 /* Темный текст */
+    padding: 40px 5%;            /* Отступы сверху и снизу */
+    margin-top: 0;
+    border-top: 1px solid #eee;  /* Тонкая линия сверху (опционально) */
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;               /* Включаем флекс для двух колонок */
+    justify-content: space-between; /* Разносим левую и правую части */
+    align-items: flex-start;     /* Выравнивание по верху */
+    gap: 50px;                   /* Расстояние между колонками */
+    flex-wrap: wrap;             /* Чтобы на мобильных переносилось */
+}
+
+/* --- ЛЕВАЯ КОЛОНКА --- */
+.footer-left {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;                    /* Отступы между элементами (логотип, тел, город) */
+}
+
+.footer-logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--green);         /* Зеленый логотип */
+    margin-bottom: 10px;
+}
+
+.footer-phone {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+}
+
+.footer-city {
+    font-size: 14px;
+    color: #666;                 
+}
+
+/* --- ПРАВАЯ КОЛОНКА --- */
+.footer-right {
+    max-width: 500px;            /* Ограничиваем ширину текста */
+}
+
+.footer-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin: 0 0 5px 0;           /* Убираем лишние отступы */
+}
+
+.footer-subtitle {
+    font-size: 14px;
+    color: #666;
+    margin: 0 0 15px 0;
+}
+
+.footer-list {
+    list-style: none;            /* Убираем стандартные точки списка */
+    padding: 0;
+    margin: 0;
+}
+
+.footer-list li {
+    position: relative;
+    padding-left: 25px;          /* Место для зеленой галочки слева */
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #333;
+    line-height: 1.4;
+}
+
+/* Зеленые галочки */
+.footer-list li::before {
+    content: '✔';                /* Символ галочки */
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--green);         /* Зеленый цвет галочки */
+    font-size: 16px;
+}
+.login-link a {
+    color: var(--green);
+    text-decoration: none;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+/*   СТРАНИЦА ВХОДА (login.html) */
+.login-page {
+    background: #f4f4f4;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.login-header {
+    width: 100%;
+    background: #fff;
+    padding: 20px 0;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.login-header .logo {
+    color: var(--green);
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.login-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    width: 100%;
+}
+
+.login-card {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #e2e2e2;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    padding: 35px 30px;
+    width: 100%;
+    max-width: 400px;
+}
+
+.login-card h1 {
+    text-align: center;
+    margin: 0 0 25px;
+    font-size: 22px;
+    color: #222;
+    font-weight: 700;
+}
+
+.login-form input[type="text"],
+.login-form input[type="password"] {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+.login-form input:focus {
+    outline: none;
+    border-color: var(--green);
+}
+
+.login-form input::placeholder {
+    color: #999;
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: #555;
+}
+
+.checkbox-label input {
+    cursor: pointer;
+}
+
+.forgot-link {
+    color: var(--green);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.forgot-link:hover {
+    text-decoration: underline;
+}
+
+.btn-login {
+    width: 100%;
+    padding: 12px;
+    background: var(--green);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+    margin-bottom: 20px;
+}
+
+.btn-login:hover {
+    background: var(--green-dark);
+}
+
+.register-prompt {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    color: #666;
+}
+
+.register-prompt a {
+    color: var(--green);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.register-prompt a:hover {
+    text-decoration: underline;
+}
+
+
+/* Круглый чекбокс */
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap; /* В одну строку */
+}
+
+.checkbox-label input[type="checkbox"] {
+    display: none;
+}
+
+.checkmark {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #ccc;
+    border-radius: 50%; /* Круглый */
+    display: inline-block;
+    position: relative;
+}
+
+.checkbox-label input[type="checkbox"]:checked + .checkmark {
+    background: var(--green);
+    border-color: var(--green);
+}
+
+.checkbox-label input[type="checkbox"]:checked + .checkmark::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 12px;
+}
+
+/* Иконка личного кабинета в шапке */
+.cabinet-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    margin-left: -170px; 
+    color: #000000f6;
+    vertical-align: middle;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+.cabinet-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.cabinet-icon:hover {
+    opacity: 0.8;
+    transform: scale(1.1);
+}
+/* Кнопка переключения темы */
+.theme-toggle {
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 22px;
+    cursor: pointer;
+    padding: 0 8px;
+    margin-right: 10px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    transition: transform 0.2s;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.15);
+}
+/* ФИКС РАСПОЛОЖЕНИЯ В ШАПКЕ */
+.theme-toggle {
+    margin-right: -140px !important;  /* Луна придвигается к кнопке */
+    font-size: 20px;
+    vertical-align: middle;
+}
+
+.btn-register {
+    margin-right: -100px !important; /* Отступ от кнопки, чтобы иконка не наезжала */
+    vertical-align: middle;
+}
+
+.cabinet-icon {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    vertical-align: middle;
+    display: inline-flex !important;
+}
+/* ТЁМНАЯ ТЕМА */
+body.dark-theme {
+    --bg-body: #2D3E1F;       /* Тёмно-зелёный фон как на макете */
+    --bg-header: #1A1A1A;     /* Чёрная шапка */
+    --bg-card: #FFFFFF;       /* Белые карточки/формы */
+    --text-on-dark: #FFFFFF;  /* Белый текст на тёмном фоне */
+    --text-on-card: #333333;  /* Тёмный текст на белых карточках */
+}
+
+/* Применяем переменные */
+body.dark-theme { background-color: var(--bg-body); color: var(--text-on-dark); }
+body.dark-theme header,
+body.dark-theme .site-header,
+body.dark-theme .cabinet-header { background-color: var(--bg-header); }
+body.dark-theme .logo,
+body.dark-theme .cabinet-logo { color: var(--green); }
+body.dark-theme nav a,
+body.dark-theme .cabinet-nav a { color: var(--text-on-dark); }
+
+/* Карточки, формы, блоки остаются белыми, текст внутри тёмный (как на макете) */
+body.dark-theme .feature,
+body.dark-theme .review,
+body.dark-theme .stat-card,
+body.dark-theme .booking-card,
+body.dark-theme .profile-card,
+body.dark-theme .fav-card,
+body.dark-theme .register-container,
+body.dark-theme .contact-form-section,
+body.dark-theme .login-card,
+body.dark-theme .section-header {
+    background-color: var(--bg-card);
+    color: var(--text-on-card);
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+/* Заголовки и текст на тёмном фоне */
+body.dark-theme .hero h1,
+body.dark-theme .hero p,
+body.dark-theme .section-title,
+body.dark-theme .welcome-title,
+body.dark-theme .profile-name,
+body.dark-theme .footer,
+body.dark-theme .site-footer {
+    color: var(--text-on-dark);
+}
+
+/* Кнопки */
+body.dark-theme .btn-register,
+body.dark-theme .btn-login,
+body.dark-theme .btn-submit,
+body.dark-theme .btn-book,
+body.dark-theme .btn-edit,
+body.dark-theme .btn-details,
+body.dark-theme .btn-primary {
+    background-color: var(--green);
+    color: #ffffff;
+}
+
+/* Поля ввода */
+body.dark-theme input,
+body.dark-theme textarea {
+    background-color: #f9f9f9;
+    color: #333;
+    border-color: #ccc;
+}
+/* ТЁМНАЯ ТЕМА */
+body.dark-theme {
+    background-color: #2D3E1F !important;
+}
+
+body.dark-theme header,
+body.dark-theme .site-header {
+    background-color: #1A1A1A !important;
+}
+
+body.dark-theme .feature,
+body.dark-theme .review,
+body.dark-theme .booking-card,
+body.dark-theme .profile-card,
+body.dark-theme .stat-card,
+body.dark-theme .fav-card,
+body.dark-theme .login-card,
+body.dark-theme .register-container {
+    background-color: #FFFFFF !important;
+    color: #333333 !important;
+}
+
+body.dark-theme .hero h1,
+body.dark-theme .hero p,
+body.dark-theme .section-title,
+body.dark-theme .welcome-title,
+body.dark-theme nav a {
+    color: #FFFFFF !important;
+}
+
+body.dark-theme .logo,
+body.dark-theme .cabinet-logo {
+    color: #4CAF50 !important;
+}
+
+/* Стиль кнопки переключения  */
+.theme-toggle {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 22px;
+    cursor: pointer;
+    padding: 0 8px;
+    margin-right: 8px;
+    vertical-align: middle;
+    transition: transform 0.2s;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.15);
+}
+
+/*  ГЛАВНАЯ СТРАНИЦА (ТЕМНАЯ ТЕМА) */
+
+/* 1. Затемняем фон (или меняем картинку, если есть отдельная тёмная версия) */
+body.dark-theme .hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('img/снимок.PNG') center/cover no-repeat;
+}
+
+
+body.dark-theme .hero-text-box {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 40px 0 !important; 
+}
+
+/* 3. Текст заголовка и подзаголовка делаем белым */
+body.dark-theme .hero-text-box h1,
+body.dark-theme .hero-text-box p {
+    color: #ffffff !important;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+/* 4. Нижние карточки */
+body.dark-theme .feature {
+    background: rgba(255, 255, 255, 0.15) !important;
+    backdrop-filter: blur(6px) !important;
+    -webkit-backdrop-filter: blur(6px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+}
+/* Иконка личного кабинета в темной теме */
+body.dark-theme .cabinet-icon {
+    color: #ffffff !important;
+}
+
+body.dark-theme .cabinet-icon svg {
+    stroke: #ffffff !important; /* Делает контур белым */
+    fill: none !important;      /* Убирает заливку, если есть */
+}
+/*  ФУТЕР (ТЕМНАЯ ТЕМА) */
+
+/* Черный фон как у шапки */
+body.dark-theme .site-footer {
+    background-color: #070707 !important;
+    border-top: 1px solid #333; /* Тонкая граница, чтобы отделить от контента */
+}
+
+/* Логотип остается зеленым */
+body.dark-theme .footer-logo {
+    color: #4CAF50 !important;
+}
+
+/* Весь остальной текст белый */
+body.dark-theme .footer-phone,
+body.dark-theme .footer-city,
+body.dark-theme .footer-title,
+body.dark-theme .footer-subtitle {
+    color: #FFFFFF !important;
+}
+
+/* Текст списка белый */
+body.dark-theme .footer-list li {
+    color: #FFFFFF !important;
+}
+
+/* Галочки остаются зелеными */
+body.dark-theme .footer-list li::before {
+    color: #4CAF50 !important;
+}
+/* СТРАНИЦА "О САЙТЕ" / КАТАЛОГ (ТЕМНАЯ ТЕМА)*/
+
+/* 1. Заголовок "Наши загородные дома" с прозрачной подложкой */
+body.dark-theme .section-header,
+body.dark-theme .catalog-header {
+    background: rgba(255, 255, 255, 0.12) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-radius: 14px !important;
+    padding: 20px 15px !important;
+    margin-bottom: 30px !important;
+    text-align: center;
+}
+
+body.dark-theme .section-header h2,
+body.dark-theme .catalog-header h2 {
+    color: #ffffff !important;
+    font-weight: 700;
+    margin: 0 0 6px 0;
+}
+
+body.dark-theme .section-header p,
+body.dark-theme .catalog-header p {
+    color: #dcdcdc !important;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* 2. Карточки домов  */
+body.dark-theme .house-card,
+body.dark-theme .catalog-card {
+    background: transparent !important; /* Фон сливается со страницей */
+    border: 1px solid #000000 !important; /* Чёткая чёрная линия */
+    border-radius: 10px !important;
+    overflow: hidden;
+}
+
+/* Весь текст внутри карточек белый */
+body.dark-theme .house-card h3,
+body.dark-theme .house-card p,
+body.dark-theme .house-card .price,
+body.dark-theme .house-card .description {
+    color: #ffffff !important;
+}
+
+/* Кнопка в карточке: зелёный фон, чёрный текст */
+body.dark-theme .house-card .btn-book,
+body.dark-theme .house-card .btn-reserve,
+body.dark-theme .house-card button {
+    background-color: #4CAF50 !important;
+    color: #000000 !important;
+    font-weight: 600;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+/*  ШАПКА КАТАЛОГА "Наши загородные дома" (ТЕМНАЯ ТЕМА) */
+body.dark-theme .catalog-section,
+body.dark-theme .page-header,
+body.dark-theme .section-banner,
+body.dark-theme .catalog-header {
+    background: rgba(255, 255, 255, 0.12) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border: 1px solid #4CAF50 !important;
+    border-radius: 12px !important; /*  скругление */
+    padding: 15px 25px !important; /*  отступы  */
+    margin: 20px auto !important;
+    max-width: 600px !important; /* ширина  */
+    text-align: center;
+}
+
+body.dark-theme .catalog-section h2,
+body.dark-theme .page-header h2,
+body.dark-theme .section-banner h2,
+body.dark-theme .catalog-header h2 {
+    color: #ffffff !important;
+    font-size: 22px !important; /* размер заголовка */
+    margin: 0 0 6px 0;
+    line-height: 1.2;
+}
+
+body.dark-theme .catalog-section p,
+body.dark-theme .page-header p,
+body.dark-theme .section-banner p,
+body.dark-theme .catalog-header p {
+    color: #d4d4d4 !important;
+    font-size: 14px !important; /*  размер текста */
+    margin: 0;
+    line-height: 1.4;
+}
+/*  СТРАНИЦА ОТЗЫВОВ (ТЕМНАЯ ТЕМА)*/
+body.dark-theme .review,
+body.dark-theme .review-card {
+    background: rgba(255, 255, 255, 0.12) !important; /* Прозрачный "стеклянный" фон */
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 12px !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+/* Основной текст отзыва */
+body.dark-theme .review-text,
+body.dark-theme .review p,
+body.dark-theme .review-date {
+    color: #dcdcdc !important;
+}
+
+/* Имя автора */
+body.dark-theme .review-author,
+body.dark-theme .review-header span {
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+/* Звёзды  */
+body.dark-theme .rating,
+body.dark-theme .review-stars {
+    color: #FFC107 !important;
+}
+/* СТРАНИЦА КОНТАКТОВ (ТЕМНАЯ ТЕМА)*/
+
+/* 1. Текст в белых информационных карточках  */
+body.dark-theme .contact-block,
+body.dark-theme .contact-info-card,
+body.dark-theme .info-card {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border: 1px solid #E0E0E0 !important;
+}
+
+body.dark-theme .contact-block h3,
+body.dark-theme .contact-block p,
+body.dark-theme .contact-info-card h3,
+body.dark-theme .contact-info-card p {
+    color: #000000 !important; /* Текст и заголовки черные */
+}
+
+/* 2. Форма "Напишите нам" (белая карточка) */
+body.dark-theme .contact-form-section {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+}
+
+body.dark-theme .contact-form-section h2,
+body.dark-theme .contact-form-section label {
+    color: #000000 !important;
+}
+
+/* КНОПКА "ОТПРАВИТЬ" (ТЕМНАЯ ТЕМА)  */
+body.dark-theme .contact-form-section .btn-submit,
+body.dark-theme .contact-form button[type="submit"],
+body.dark-theme button.btn-submit,
+body.dark-theme .btn-submit {
+    background-color: #2D3E1F !important; /* Тёмно-зелёный фон */
+    color: #FFFFFF !important;            /* Белый текст */
+    border: 1px solid #4CAF50 !important; /* Зелёная обводка */
+}
+
+body.dark-theme .contact-form-section .btn-submit:hover,
+body.dark-theme .contact-form button[type="submit"]:hover,
+body.dark-theme button.btn-submit:hover,
+body.dark-theme .btn-submit:hover {
+    background-color: #2D3E1F !important; /* Чуть светлее при наведении */
+    border-color: #66BB6A !important;
+}
+/*  ССЫЛКА "ВОЙТИ" В ФОРМЕ РЕГИСТРАЦИИ (ТЕМНАЯ ТЕМА)*/
+body.dark-theme .login-link a,
+body.dark-theme .green-login-link {
+    color: #2D3E1F !important; /* Делает текст "Войти" темно-зеленым */
+}
+/* ФОРМА ВХОДА  */
+
+/* 1. Шапка над формой (Градиент) */
+body.dark-theme .login-header {
+    background: linear-gradient(to right, #999999, #2D3E1F) !important;
+}
+
+/* 2. Текст "ЗаГородом" (Темно-зеленый) */
+body.dark-theme .login-header .logo {
+    color: #2D3E1F !important;
+}
+
+/* 3. Основной прямоугольник формы (Градиент) */
+body.dark-theme .login-card {
+    background: linear-gradient(to right, #999999, #2D3E1F) !important;
+    border: 1px solid rgba(255,255,255,0.3) !important; /* Тонкая обводка для объема */
+}
+
+/* 4. Весь текст внутри формы (Черный) */
+body.dark-theme .login-card h1,
+body.dark-theme .checkbox-label,
+body.dark-theme .forgot-link,
+body.dark-theme .register-prompt,
+body.dark-theme .register-prompt a {
+    color: #000000 !important;
+}
+
+/* 5. Поля ввода (Светлые, чтобы черный текст читался) */
+body.dark-theme .login-form input[type="text"],
+body.dark-theme .login-form input[type="password"] {
+    background-color: rgba(255, 255, 255, 0.85) !important;
+    color: #000000 !important; /* Текст ввода черный */
+    border: 1px solid #ccc !important;
+}
+body.dark-theme .login-form input::placeholder {
+    color: #555 !important;
+}
+
+/* 6. Кнопка "Войти"  */
+body.dark-theme .btn-login {
+    background: #2D3E1F !important; /* Тёмно-зелёный, точно как фон формы */
+    color: #000000 !important;      /* Белый текст для контраста */
+    border: none;
+    border-radius: 25px !important; /* Сохраняем скругление */
+}
+
+body.dark-theme .btn-login:hover {
+    background: #1A2612 !important; /* Чуть темнее при наведении */
+}
+
+/* 7. Кружок "Запомнить меня" */
+body.dark-theme .checkmark {
+    border-color: #000000 !important; /* Обводка черная */
+    background-color: transparent !important;
+}
+
+/* 8. Заливка кружка при нажатии */
+body.dark-theme input:checked + .checkmark {
+    background-color: #2D3E1F !important; /* Заливка темно-зеленая */
+    border-color: #2D3E1F !important;
+}
+/* Поля ввода в форме входа (Тёмная тема) */
+body.dark-theme .login-form input[type="text"],
+body.dark-theme .login-form input[type="password"] {
+    background-color: #2D3E1F !important; /* Фон как у формы */
+    border: 1px solid #000000 !important; /* Чёрная обводка */
+    color: #ffffff !important; /* Белый текст внутри для читаемости */
+}
+
+body.dark-theme .login-form input::placeholder {
+    color: #030303 !important; /* Светлый текст подсказки */
+}
+/* КНОПКИ "ЗАБРОНИРОВАТЬ" В ЛИЧНОМ КАБИНЕТЕ (ТЕМНАЯ ТЕМА) */
+body.dark-theme .btn-book {
+    background-color: #2D3E1F !important; /* Тёмно-зелёный фон (как у страницы) */
+    color: #ffffff !important;            /* Белый текст */
+    border: 1px solid #4CAF50 !important; /* Тонкая зелёная рамка для красоты */
+}
+
+body.dark-theme .btn-book:hover {
+    background-color: #1A2412 !important; /* Чуть темнее при наведении */
+}
+/*  ПРОФИЛЬ В ЛИЧНОМ КАБИНЕТЕ (ТЕМНАЯ ТЕМА) */
+
+/* 1. Кружок аватара (фон темный, буквы белые) */
+body.dark-theme .profile-avatar {
+    background-color: #2D3E1F !important; /* Темный фон */
+    color: #000000 !important;            /* Белые буквы */
+}
+
+/* 2. Кнопка "Клиент" (фон темный, текст белый) */
+body.dark-theme .btn-edit {
+    background-color: #2D3E1F !important; /* Темный фон */
+    color: #000000 !important;            /* Белый текст */
+    border: 1px solid #4CAF50 !important; /* Тонкая зеленая рамка */
+}
+
+body.dark-theme .btn-edit:hover {
+    background-color: #1A2412 !important;
+}
+/* 9. АДАПТИВНОСТЬ (мобильные устройства) */
+@media (max-width: 768px) {
+    .header-top { flex-direction: column; gap: 15px; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .hero h1 { font-size: 2rem; }
+    .houses-grid, .contacts-info { grid-template-columns: 1fr; }
+}
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 10% auto;
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+}
+
+.close-modal {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #999;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    text-align: center;
+}
+
+.modal-content label {
+    display: block;
+    margin: 15px 0 5px;
+    color: #555;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.btn-confirm {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn-confirm:hover {
+    background: #388E3C;
+}
+/* ==========================================
+   КНОПКА "НАПИСАТЬ ОТЗЫВ" (СВЕТЛАЯ ТЕМА)
+   ========================================== */
+.btn-write-review {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    padding: 15px 30px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: 0.3s;
+    z-index: 100;
+}
+
+.btn-write-review:hover {
+    background: #388E3C;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+/* Рейтинг звездами */
+.star-rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 5px;
+    margin: 10px 0;
+}
+
+.star-rating input {
+    display: none;
+}
+
+.star-rating label {
+    font-size: 30px;
+    color: #ddd;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.star-rating input:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+    color: #FFC107;
+}
+
+/* Модальное окно */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: #ffffff;
+    margin: 10% auto;
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+.close-modal {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 28px;
+    color: #999;
+    cursor: pointer;
+}
+
+.close-modal:hover {
+    color: #333;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    color: #333;
+    text-align: center;
+}
+
+.modal-content label {
+    display: block;
+    margin-bottom: 8px;
+    color: #555;
+    font-weight: 500;
+}
+
+.modal-content input,
+.modal-content textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.modal-content input:focus,
+.modal-content textarea:focus {
+    outline: none;
+    border-color: #4CAF50;
+}
+
+.btn-submit-review {
+    width: 100%;
+    padding: 14px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-submit-review:hover {
+    background: #388E3C;
+}
+
+/* Стили для нового отзыва */
+.review {
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.review-header {
+    margin-bottom: 10px;
+}
+
+.review-header strong {
+    color: #333;
+    font-size: 16px;
+}
+
+.review-rating {
+    color: #FFC107;
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+.review-date {
+    color: #999;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+/* === МОДАЛЬНОЕ ОКНО (СВЕТЛАЯ ТЕМА) === */
+.modal {
+    display: none; position: fixed; z-index: 1000; left: 0; top: 0;
+    width: 100%; height: 100%; background-color: rgba(0,0,0,0.5);
+    backdrop-filter: blur(4px);
+}
+.modal-content {
+    background: #fff; margin: 8% auto; padding: 30px; border-radius: 12px;
+    width: 90%; max-width: 420px; position: relative; box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+.close-modal {
+    position: absolute; right: 20px; top: 15px; font-size: 28px;
+    color: #999; cursor: pointer; transition: 0.2s;
+}
+.close-modal:hover { color: #333; }
+.modal-content h2 { margin: 0 0 20px; text-align: center; color: #333; }
+.modal-content label { display: block; margin: 12px 0 6px; color: #555; font-weight: 500; font-size: 14px; }
+.modal-content input {
+    width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;
+    font-size: 15px; box-sizing: border-box; transition: 0.2s;
+}
+.modal-content input:focus { outline: none; border-color: #4CAF50; box-shadow: 0 0 0 3px rgba(76,175,80,0.1); }
+.btn-confirm {
+    width: 100%; padding: 14px; margin-top: 20px; background: #4CAF50; color: #fff;
+    border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: 0.2s;
+}
+.btn-confirm:hover { background: #388E3C; }
+
+/* Сообщение об успехе */
+.success-message { text-align: center; padding: 20px 10px; }
+.success-icon {
+    width: 60px; height: 60px; background: #4CAF50; color: #fff; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 32px;
+    margin: 0 auto 15px; animation: popIn 0.3s ease;
+}
+.success-message h3 { margin: 0 0 10px; color: #333; font-size: 18px; }
+.success-message p { margin: 0 0 20px; color: #666; font-size: 14px; }
+.btn-close-success {
+    padding: 10px 25px; background: #4CAF50; color: #fff; border: none;
+    border-radius: 6px; cursor: pointer; font-size: 15px; transition: 0.2s;
+}
+.btn-close-success:hover { background: #388E3C; }
+@keyframes popIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* === ТЁМНАЯ ТЕМА === */
+body.dark-theme .modal { background-color: rgba(0,0,0,0.7); }
+body.dark-theme .modal-content {
+    background: rgba(255,255,255,0.12); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+}
+body.dark-theme .modal-content h2 { color: #fff; }
+body.dark-theme .modal-content label { color: #fff; }
+body.dark-theme .modal-content input {
+    background: rgba(0,0,0,0.25); border-color: #000; color: #fff;
+}
+body.dark-theme .modal-content input::placeholder { color: #aaa; }
+body.dark-theme .modal-content input:focus { border-color: #4CAF50; box-shadow: 0 0 0 3px rgba(76,175,80,0.2); }
+body.dark-theme .btn-confirm { background: #2D3E1F; border: 1px solid #4CAF50; }
+body.dark-theme .btn-confirm:hover { background: #1A2412; }
+body.dark-theme .success-message h3 { color: #fff; }
+body.dark-theme .success-message p { color: #ccc; }
+body.dark-theme .close-modal { color: #ccc; }
+body.dark-theme .close-modal:hover { color: #fff; }
+/* ==========================================
+   КНОПКА И МОДАЛЬНОЕ ОКНО (ТЕМНАЯ ТЕМА)
+   ========================================== */
+
+/* Кнопка "Написать отзыв" */
+body.dark-theme .btn-write-review {
+    background: #2D3E1F !important;
+    color: #ffffff !important;
+    border: 1px solid #4CAF50 !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4) !important;
+}
+
+body.dark-theme .btn-write-review:hover {
+    background: #1A2412 !important;
+    border-color: #66BB6A !important;
+}
+
+/* Модальное окно - стеклянный эффект как у формы входа */
+body.dark-theme .modal-content {
+    background: rgba(255, 255, 255, 0.15) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5) !important;
+}
+
+body.dark-theme .modal-content h2 {
+    color: #ffffff !important;
+}
+
+body.dark-theme .modal-content label {
+    color: #ffffff !important;
+}
+
+/* Поля ввода - темные */
+body.dark-theme .modal-content input,
+body.dark-theme .modal-content textarea {
+    background: rgba(0, 0, 0, 0.2) !important;
+    border: 1px solid #000000 !important;
+    color: #ffffff !important;
+}
+
+body.dark-theme .modal-content input::placeholder,
+body.dark-theme .modal-content textarea::placeholder {
+    color: #cccccc !important;
+}
+
+body.dark-theme .modal-content input:focus,
+body.dark-theme .modal-content textarea:focus {
+    border-color: #4CAF50 !important;
+}
+
+/* Кнопка отправки - темная */
+body.dark-theme .btn-submit-review {
+    background: #2D3E1F !important;
+    color: #ffffff !important;
+    border: 1px solid #4CAF50 !important;
+}
+
+body.dark-theme .btn-submit-review:hover {
+    background: #1A2412 !important;
+}
+
+/* Крестик закрытия */
+body.dark-theme .close-modal {
+    color: #ffffff !important;
+}
+
+body.dark-theme .close-modal:hover {
+    color: #4CAF50 !important;
+}
+
+/* Звезды рейтинга */
+body.dark-theme .star-rating label {
+    color: #666666 !important;
+}
+
+body.dark-theme .star-rating input:checked ~ label,
+body.dark-theme .star-rating label:hover,
+body.dark-theme .star-rating label:hover ~ label {
+    color: #FFC107 !important;
+}
+
+/* Новый отзыв на странице */
+body.dark-theme .review {
+    background: rgba(255, 255, 255, 0.12) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+body.dark-theme .review-header strong {
+    color: #ffffff !important;
+}
+
+body.dark-theme .review p {
+    color: #dcdcdc !important;
+}
+
+body.dark-theme .review-date {
+    color: #999999 !important;
+}
+/* ==========================================
+   ДИНАМИЧЕСКИЕ КАРТОЧКИ БРОНИРОВАНИЙ
+   ========================================== */
+
+/* Карточка бронирования */
+.booking-card.dynamic-booking {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    transition: opacity 0.3s ease;
+    position: relative;
+}
+
+/* Картинка дома */
+.booking-card.dynamic-booking .booking-img,
+.booking-card.dynamic-booking .booking-img-placeholder {
+    width: 100px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.booking-img-placeholder {
+    background: #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: #999;
+}
+
+/* Информация о брони */
+.booking-card.dynamic-booking .booking-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.booking-card.dynamic-booking .booking-name {
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #333;
+    font-size: 15px;
+}
+
+.booking-card.dynamic-booking .booking-date {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 3px;
+}
+
+.booking-card.dynamic-booking .booking-meta {
+    font-size: 12px;
+    color: #999;
+}
+
+/* Кнопка удаления (корзина) */
+.booking-card.dynamic-booking .btn-delete {
+    background: transparent;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #999;
+    transition: 0.2s;
+    flex-shrink: 0;
+    padding: 0;
+    font-size: 18px;
+}
+
+.booking-card.dynamic-booking .btn-delete:hover {
+    background: #ffebee;
+    border-color: #ef5350;
+    color: #ef5350;
+}
+
+/* Статусы */
+.booking-card.dynamic-booking .status-badge {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: 500;
+}
+
+.booking-card.dynamic-booking .status-confirmed {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.booking-card.dynamic-booking .status-orange {
+    background: #fff3e0;
+    color: #e65100;
+}
+
+/* ==========================================
+   ТЁМНАЯ ТЕМА
+   ========================================== */
+
+body.dark-theme .booking-card.dynamic-booking {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    box-shadow: none;
+}
+
+body.dark-theme .booking-card.dynamic-booking .booking-name {
+    color: #ffffff;
+}
+
+body.dark-theme .booking-card.dynamic-booking .booking-date {
+    color: #d0d0d0;
+}
+
+body.dark-theme .booking-card.dynamic-booking .booking-meta {
+    color: #aaaaaa;
+}
+
+body.dark-theme .booking-img-placeholder {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ccc;
+}
+
+body.dark-theme .booking-card.dynamic-booking .btn-delete {
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #aaa;
+}
+
+body.dark-theme .booking-card.dynamic-booking .btn-delete:hover {
+    background: rgba(239, 83, 80, 0.15);
+    border-color: #ef5350;
+    color: #ef5350;
+}
+
+body.dark-theme .booking-card.dynamic-booking .status-confirmed {
+    background: rgba(76, 175, 80, 0.2);
+    color: #81c784;
+}
+
+body.dark-theme .booking-card.dynamic-booking .status-orange {
+    background: rgba(255, 152, 0, 0.2);
+    color: #ffb74d;
+}

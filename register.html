@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация - ЗаГородом</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="logo">ЗаГородом</div>
+            <nav>
+                <a href="index.html">Главная</a>
+                <a href="about.html">О сайте</a>
+                <a href="reviews.html">Отзывы</a>
+                <a href="contacts.html">Контакты</a>
+            </nav>
+            <a href="register.html" class="btn-register">Регистрация</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <h1>Регистрация</h1>
+            <p>Создайте аккаунт для бронирования домов</p>
+        </section>
+
+        <section class="register-container">
+            <form id="registerForm" action="register.php" method="POST" class="register-form">
+                <div class="form-group">
+                    <label for="login">Логин: <span class="required">*</span></label>
+                    <input type="text" id="login" name="login" required>
+                    <span id="errorLogin" class="error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Пароль: <span class="required">*</span></label>
+                    <input type="password" id="password" name="password" required>
+                    <span id="errorPassword" class="error"></span>
+                    <small>Минимум 6 символов</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email: <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" required>
+                    <span id="errorEmail" class="error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Телефон:</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__">
+                </div>
+
+                <div class="form-group">
+                    <label for="name">Ваше имя:</label>
+                    <input type="text" id="name" name="name">
+                </div>
+
+                <button type="submit" class="btn-primary btn-submit">Зарегистрироваться</button>
+                
+                <p class="login-link">Уже есть аккаунт? <a href="login.html">Войти</a></p>
+            </form>
+        </section>
+    </main>
+
+        <footer class="site-footer">
+        <div class="footer-container">
+            <!-- Левая часть: Логотип, телефон, город -->
+            <div class="footer-left">
+                <div class="footer-logo">ЗаГородом</div>
+                <div class="footer-phone">+7 967 -442-46-04</div>
+                <div class="footer-city">г.Пенза</div>
+            </div>
+            
+            <!-- Правая часть: Политика доверия -->
+            <div class="footer-right">
+                <h3 class="footer-title">Политика доверия</h3>
+                <p class="footer-subtitle">Работаем открыто и поэтапно</p>
+                <ul class="footer-list">
+                    <li>Гарантия подлинности и качества объектов</li>
+                    <li>Безопасные платежи и понятная политика отмены</li>
+                    <li>Честные отзывы реальных посетителей</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="validation.js"></script>
+    <script>
+console.log("Скрипт загружен"); // Проверка 1
+
+const toggleBtn = document.getElementById('themeToggle');
+console.log("Кнопка найдена:", toggleBtn); // Проверка 2
+
+if (toggleBtn) {
+    toggleBtn.addEventListener('click', function() {
+        console.log("Клик по луне!"); // Проверка 3
+        document.body.classList.toggle('dark-theme');
+        const isDark = document.body.classList.contains('dark-theme');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        toggleBtn.textContent = isDark ? '☀️' : '🌙';
+        console.log("Тема:", isDark ? "тёмная" : "светлая");
+    });
+}
+
+// Проверяем при загрузке
+if (localStorage.getItem('theme') === 'dark') {
+    document.body.classList.add('dark-theme');
+    if (toggleBtn) toggleBtn.textContent = '☀️';
+}
+</script>
+</body>
+
+</html>

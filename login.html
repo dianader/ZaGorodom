@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход - ЗаГородом</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+    <div class="login-header">
+        <a href="index.html" class="logo">ЗаГородом</a>
+    </div>
+
+    <main class="login-container">
+        <div class="login-card">
+            
+            <h1>Вход в систему</h1>
+           <form action="personal-area.html" class="login-form">
+    
+    
+    <input type="text" name="login" placeholder="Электронная почта или логин" required>
+   
+    <input type="password" name="password" placeholder="Пароль" required>
+    
+    <div class="form-options">
+        <label class="checkbox-label">
+            <input type="checkbox" name="remember">
+            <span class="checkmark"></span>
+            <span>Запомнить меня</span>
+        </label>
+        <a href="#" class="forgot-link">Забыли пароль?</a>
+    </div>
+
+    <button type="submit" class="btn-login">Войти</button>
+
+    <div class="register-prompt">
+        <span>Ещё нет аккаунта?</span>
+        <a href="register.html">Зарегистрироваться</a>
+    </div>
+</form>
+        </div>
+    </main>
+    <script>
+console.log("Скрипт загружен"); // Проверка 1
+
+const toggleBtn = document.getElementById('themeToggle');
+console.log("Кнопка найдена:", toggleBtn); // Проверка 2
+
+if (toggleBtn) {
+    toggleBtn.addEventListener('click', function() {
+        console.log("Клик по луне!"); // Проверка 3
+        document.body.classList.toggle('dark-theme');
+        const isDark = document.body.classList.contains('dark-theme');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        toggleBtn.textContent = isDark ? '☀️' : '🌙';
+        console.log("Тема:", isDark ? "тёмная" : "светлая");
+    });
+}
+
+// Проверяем при загрузке
+if (localStorage.getItem('theme') === 'dark') {
+    document.body.classList.add('dark-theme');
+    if (toggleBtn) toggleBtn.textContent = '☀️';
+}
+</script>
+</body>
+</html>

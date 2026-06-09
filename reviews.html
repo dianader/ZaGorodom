@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отзывы - ЗаГородом</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="logo">ЗаГородом</div>
+            <nav>
+                <a href="index.html">Главная</a>
+                <a href="about.html">О сайте</a>
+                <a href="reviews.html">Отзывы</a>
+                <a href="contacts.html">Контакты</a>
+            </nav>
+            <a href="register.html" class="btn-register">Регистрация</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <h1>Отзывы наших клиентов</h1>
+        </section>
+
+        <section class="reviews-container">
+            <article class="review">
+                <div class="review-header">
+                    <h3>Диана Деряпкина</h3>
+                    <div class="rating">★★★★★</div>
+                </div>
+                <p>Отличный сервис! Арендовали дом у озера на выходные. Всё было чисто, уютно, хозяева очень приветливые. Обязательно вернёмся ещё!</p>
+                <span class="date">15 апреля 2026</span>
+            </article>
+
+            <article class="review">
+                <div class="review-header">
+                    <h3>Еатерина Гусарова</h3>
+                    <div class="rating">★★★★★</div>
+                </div>
+                <p>Очень удобно бронировать через сайт. Быстро нашли подходящий дом в лесу. Дети в восторге от природы и свежего воздуха. Рекомендую!</p>
+                <span class="date">10 апреля 2026</span>
+            </article>
+
+            
+    </main>
+
+        <footer class="site-footer">
+        <div class="footer-container">
+            <!-- Левая часть: Логотип, телефон, город -->
+            <div class="footer-left">
+                <div class="footer-logo">ЗаГородом</div>
+                <div class="footer-phone">+7 967-442-46-04</div>
+                <div class="footer-city">г.Пенза</div>
+            </div>
+            
+            <!-- Правая часть: Политика доверия -->
+            <div class="footer-right">
+                <h3 class="footer-title">Политика доверия</h3>
+                <p class="footer-subtitle">Работаем открыто и поэтапно</p>
+                <ul class="footer-list">
+                    <li>Гарантия подлинности и качества объектов</li>
+                    <li>Безопасные платежи и понятная политика отмены</li>
+                    <li>Честные отзывы реальных посетителей</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+    <script>
+console.log("Скрипт загружен"); // Проверка 1
+
+const toggleBtn = document.getElementById('themeToggle');
+console.log("Кнопка найдена:", toggleBtn); // Проверка 2
+
+if (toggleBtn) {
+    toggleBtn.addEventListener('click', function() {
+        console.log("Клик по луне!"); // Проверка 3
+        document.body.classList.toggle('dark-theme');
+        const isDark = document.body.classList.contains('dark-theme');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        toggleBtn.textContent = isDark ? '☀️' : '🌙';
+        console.log("Тема:", isDark ? "тёмная" : "светлая");
+    });
+}
+
+// Проверяем при загрузке
+if (localStorage.getItem('theme') === 'dark') {
+    document.body.classList.add('dark-theme');
+    if (toggleBtn) toggleBtn.textContent = '☀️';
+}
+</script>
+<!-- КНОПКА "НАПИСАТЬ ОТЗЫВ" -->
+<button class="btn-write-review" id="writeReviewBtn">Написать отзыв</button>
+
+<!-- МОДАЛЬНОЕ ОКНО -->
+<div id="reviewModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h2>Написать отзыв</h2>
+        <form id="reviewForm">
+            <label>Имя:</label>
+            <input type="text" id="reviewName" required placeholder="Ваше имя">
+            
+            <label>Фамилия:</label>
+            <input type="text" id="reviewSurname" required placeholder="Ваша фамилия">
+            
+            <label>Ваш отзыв:</label>
+            <textarea id="reviewText" rows="4" required placeholder="Расскажите о вашем опыте..."></textarea>
+            
+            <label>Оценка:</label>
+            <div class="star-rating">
+                <input type="radio" name="rating" value="5" id="star5" required>
+                <label for="star5">★</label>
+                <input type="radio" name="rating" value="4" id="star4">
+                <label for="star4">★</label>
+                <input type="radio" name="rating" value="3" id="star3">
+                <label for="star3">★</label>
+                <input type="radio" name="rating" value="2" id="star2">
+                <label for="star2">★</label>
+                <input type="radio" name="rating" value="1" id="star1">
+                <label for="star1">★</label>
+            </div>
+            
+            <button type="submit" class="btn-submit-review">Отправить отзыв</button>
+        </form>
+    </div>
+</div>
+
+<script>
+const reviewModal = document.getElementById('reviewModal');
+const writeReviewBtn = document.getElementById('writeReviewBtn');
+const closeReviewModal = document.querySelector('.close-modal');
+const reviewForm = document.getElementById('reviewForm');
+
+// Открытие модального окна
+writeReviewBtn.addEventListener('click', function() {
+    reviewModal.style.display = 'block';
+});
+
+// Закрытие
+closeReviewModal.addEventListener('click', function() {
+    reviewModal.style.display = 'none';
+});
+
+window.addEventListener('click', function(event) {
+    if (event.target === reviewModal) {
+        reviewModal.style.display = 'none';
+    }
+});
+
+// Отправка формы
+reviewForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const name = document.getElementById('reviewName').value;
+    const surname = document.getElementById('reviewSurname').value;
+    const text = document.getElementById('reviewText').value;
+    const rating = document.querySelector('input[name="rating"]:checked').value;
+    
+    // Создаем новый отзыв
+    const newReview = document.createElement('div');
+    newReview.className = 'review';
+    newReview.innerHTML = `
+        <div class="review-header">
+            <strong>${name} ${surname}</strong>
+        </div>
+        <p>${text}</p>
+        <div class="review-rating">${'★'.repeat(rating)}${'☆'.repeat(5-rating)}</div>
+        <div class="review-date">${new Date().toLocaleDateString('ru-RU')}</div>
+    `;
+    
+    // Добавляем отзыв на страницу
+    const reviewsContainer = document.querySelector('.reviews-container') || document.querySelector('.reviews-section');
+    if (reviewsContainer) {
+        reviewsContainer.appendChild(newReview);
+    } else {
+        // Если не нашли контейнер, добавляем в конец body
+        document.body.appendChild(newReview);
+    }
+    
+    // Очищаем форму и закрываем
+    reviewForm.reset();
+    reviewModal.style.display = 'none';
+    
+    // Показываем сообщение
+    alert('Спасибо за ваш отзыв!');
+});
+</script>
+</body>
+</html>
